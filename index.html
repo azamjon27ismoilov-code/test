@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veb dasturlash bo‘yicha test</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="container">
+        <noscript>Testni ishlatish uchun brauzeringizda JavaScript’ni yoqing.</noscript>
+        <!-- Bosh sahifa -->
+        <div id="start-screen" class="card active">
+            <div class="badge">1-oraliq nazorat</div>
+            <h1>Veb dasturlash bo‘yicha test</h1>
+            <p class="subtitle">
+                Veb tizimlar, DNS, HTTP/HTTPS, HTML5, CSS3, Flexbox, Grid va JavaScript bo‘yicha bilimingizni sinab ko‘ring.
+            </p>
+            <div class="info-grid">
+                <div class="info-box">
+                    <span class="info-value">20 ta</span>
+                    <span class="info-label">Tasodifiy savol</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-value">A, B, C, D</span>
+                    <span class="info-label">Aralash variantlar</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-value">0–100%</span>
+                    <span class="info-label">Aniq natija va tahlil</span>
+                </div>
+            </div>
+            <button id="start-btn" class="btn btn-primary">Testni boshlash</button>
+        </div>
+        <!-- Test jarayoni -->
+        <div id="quiz-screen" class="card">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    Savol: <strong id="current-q-num">1</strong> / <span id="total-q-num">20</span>
+                </div>
+                <div class="timer" id="timer">00:00</div>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+            <!-- Savollar navigatsiyasi -->
+            <div class="nav-dots" id="nav-dots"></div>
+            <div class="question-area">
+                <span class="topic-tag" id="question-topic">Mavzu</span>
+                <h2 id="question-text" aria-live="polite">Savol matni bu yerda chiqadi...</h2>
+                <div class="options-list" id="options-list" role="group" aria-labelledby="question-text"></div>
+            </div>
+            <div class="quiz-footer">
+                <button id="prev-btn" class="btn btn-secondary">← Oldingi</button>
+                <button id="next-btn" class="btn btn-primary">Keyingi →</button>
+                <button id="finish-btn" class="btn btn-success" style="display: none;">Testni yakunlash</button>
+            </div>
+        </div>
+        <!-- Natijalar oynasi -->
+        <div id="result-screen" class="card">
+            <div class="result-header">
+                <div class="score-circle" id="score-circle">
+                    <span id="score-percent">0%</span>
+                    <small>Natija</small>
+                </div>
+                <h2 id="grade-text">Baholash natijasi</h2>
+                <p id="result-summary" class="subtitle"></p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item correct-stat">
+                    <strong id="correct-count">0</strong>
+                    <span>To‘g‘ri javob</span>
+                </div>
+                <div class="stat-item wrong-stat">
+                    <strong id="wrong-count">0</strong>
+                    <span>Noto‘g‘ri / Belgilanmagan</span>
+                </div>
+                <div class="stat-item time-stat">
+                    <strong id="total-time">00:00</strong>
+                    <span>Sarflangan vaqt</span>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button id="restart-btn" class="btn btn-primary">Yangi 20 ta savol bilan qayta boshlash</button>
+                <button id="toggle-review-btn" aria-controls="review-container" aria-expanded="false" class="btn btn-secondary">Javoblar tahlilini ko‘rish</button>
+            </div>
+            <div id="review-container" class="review-container"></div>
+        </div>
+    </div>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
